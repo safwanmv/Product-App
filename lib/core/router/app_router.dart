@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../features/products/presentation/pages/product_detail_page.dart';
@@ -21,7 +22,10 @@ final appRouter = GoRouter(
       path: '/product/:id',
       builder: (context, state) {
         final id = int.tryParse(state.pathParameters['id'] ?? '') ?? -1;
-        return ProductDetailPage(productId: id);
+        return ProductDetailPage(
+          key: ValueKey(id),
+          productId: id,
+        );
       },
     ),
   ],
